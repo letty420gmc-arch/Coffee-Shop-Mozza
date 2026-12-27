@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mozza Coffee: Mozza para ti</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+:root{--bg:#3D9BEA;--nv:#10146E;--mz-a:#10146E;--mz-on:#fff}
+body{background:var(--bg);color:#fff;overflow-x:clip}
+.mk{font-family:Marker,cursive;font-weight:400}
+nav{position:absolute;z-index:6;inset:0 0 auto;display:flex;align-items:center;gap:26px;padding:18px clamp(18px,4vw,56px);color:var(--nv)}nav .lg{width:74px;margin-right:auto}nav a{text-decoration:none;font-weight:600;padding:10px 0}
+.pill{border:0;border-radius:99px;background:var(--nv);color:#fff;font-weight:600;min-height:50px;padding:0 26px;transition:transform .3s cubic-bezier(.2,1.6,.4,1)}.pill:hover{transform:scale(1.05) rotate(-1.5deg)}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.hero canvas.pen{cursor:crosshair}
+.wn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;color:#fff;line-height:.8;white-space:nowrap}.wn span{display:block;font-size:200px;transform-origin:50% 50%}
+.who{position:absolute;z-index:4;left:clamp(18px,4vw,56px);bottom:clamp(24px,5vh,56px);width:min(34vw,440px)}
+.who h1{font:600 clamp(18px,1.5vw,22px)/1.3 Poppins;letter-spacing:-.02em;color:var(--nv)}.who label{display:block;font-size:clamp(28px,3vw,46px);line-height:1;color:var(--nv);margin-bottom:8px}
+.who input{width:100%;border:0;border-radius:22px;background:#fff;color:var(--nv);font:400 clamp(26px,2.6vw,38px)/1.2 Marker,cursive;padding:14px 20px;outline-offset:4px}.who .pill{width:100%;min-height:58px;font-size:18px;margin-top:10px}
+.tools{position:absolute;z-index:4;right:clamp(18px,4vw,56px);bottom:clamp(96px,14vh,130px);display:grid;gap:10px;justify-items:end}
+.row{display:flex;gap:8px;background:#fff;border-radius:99px;padding:7px}.row button{border:0;background:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--nv);transition:transform .3s cubic-bezier(.2,1.8,.4,1),background .2s}.row button:hover{transform:scale(1.1)}.row button[aria-pressed=true]{background:#dcecfb}.row .c i{width:30px;height:30px;border-radius:50%;background:var(--c)}.row .c[aria-pressed=true] i{width:22px;height:22px;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--c)}
+.row.tx button{width:auto;padding:0 18px;font-weight:600;font-size:15px}
+.hint{position:absolute;z-index:3;right:clamp(18px,4vw,56px);top:96px;width:240px;color:var(--nv);font-size:clamp(24px,2.1vw,32px);line-height:1.02;text-align:right;transform:rotate(-4deg);pointer-events:none}
+.ink{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+section{position:relative;padding:clamp(80px,11vw,170px) clamp(18px,4vw,56px)}.w{position:relative;max-width:1320px;margin:auto}
+.say{background:#fff;color:var(--nv);overflow:hidden}.say h2{font:400 clamp(46px,9.6vw,150px)/.92 Marker,cursive;letter-spacing:-.02em;max-width:9.5ch;position:relative}.say p{position:relative;font-size:clamp(18px,1.6vw,23px);max-width:34ch;margin:36px 0 0 auto}
+.in{background:#fff;color:var(--nv);padding-top:0}.in h2,.wall h2,.cm h2{font:400 clamp(40px,6.6vw,100px)/.95 Marker,cursive}
+.sh{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:36px clamp(18px,4vw,56px);margin:0 calc(-1*clamp(18px,4vw,56px));scrollbar-width:none}.sh::-webkit-scrollbar{display:none}
+.sh button{flex:0 0 clamp(190px,21vw,290px);scroll-snap-align:center;border:0;border-radius:32px;background:#dcecfb;color:var(--nv);padding:22px;text-align:start;transition:background .3s,color .3s,transform .4s cubic-bezier(.2,1.5,.4,1)}.sh img{height:clamp(170px,19vw,260px);width:auto;max-width:none;margin:0 auto 18px;transition:transform .5s cubic-bezier(.2,1.5,.4,1)}.sh button:hover img{transform:rotate(-6deg) scale(1.05)}.sh button[aria-pressed=true]{background:var(--nv);color:#fff;transform:translateY(-10px)}.sh b{display:block;font-weight:600;font-size:19px;letter-spacing:-.02em;line-height:1.15;min-height:2.3em}.sh span{font-weight:500}
+.wall{color:var(--nv)}.wall .tb{position:relative;height:clamp(560px,60vw,820px);margin-top:20px}
+.po{position:absolute;width:clamp(170px,21vw,290px);background:#fff;padding:10px 10px 14px;border-radius:5px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;box-shadow:0 14px 30px #10146e38}.po img{width:100%;aspect-ratio:4/4.6;object-fit:cover;border-radius:2px;pointer-events:none;background:#3D9BEA}.po p{font:400 clamp(20px,2vw,29px)/1 Marker;text-align:center;margin-top:12px;color:var(--nv)}
+.cm{background:var(--nv)}.cps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}.cp{background:#fff;color:var(--nv);border-radius:32px;padding:30px;display:flex;flex-direction:column;gap:10px}.cp h3{font:400 clamp(40px,5vw,72px)/1 Marker}.cp p.on{color:#0a7d3f;font-weight:600}.cp div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.cp a,.cp button{border:0;border-radius:99px;min-height:46px;padding:0 18px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none;background:#dcecfb;color:var(--nv)}.cp button{background:var(--nv);color:#fff}
+footer{background:var(--nv);padding:20px clamp(18px,4vw,56px) 110px}footer .w{display:flex;flex-wrap:wrap;gap:30px;align-items:end;justify-content:space-between}footer .bl{font:400 clamp(60px,15vw,230px)/.8 Marker;width:100%;color:#3D9BEA;overflow-wrap:anywhere}footer .lg{width:120px}
+@media(max-width:700px){.ink path{stroke-width:15px}.say p{margin-left:0;padding-top:30px}}@media(max-width:900px){nav a{display:none}nav .lg{width:62px}.hint{display:none}
+.who{left:16px;right:16px;width:auto;bottom:max(16px,env(safe-area-inset-bottom));padding-right:0}.who h1{display:none}.who label{display:none}.who input{padding:10px 18px;font-size:26px}.who .pill{min-height:52px;margin-top:8px;width:calc(100% - 66px)}
+.tools{left:0;right:0;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 130px);justify-items:center;gap:7px}.row{padding:5px;gap:4px}.row button{width:44px;height:44px}.row.tx{position:fixed;display:contents}.row.tx{position:static;display:flex}.cps{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<main>
+<div class="hero" id="hero"><div class="wn mk" aria-hidden="true"><span id="wn"></span></div><canvas id="cv" aria-label="Vaso Mozza en 3D. Dibujá sobre el vaso, girá arrastrando fuera de él."></canvas>
+<nav><div class="lg" data-logo></div><a href="#adentro">Adentro</a><a href="#muro">El muro</a><a href="#campus">Campus</a><button class="pill" data-order="">Pedir</button></nav>
+<p class="hint mk" id="hint">Dibujá en el vaso. Es tuyo.</p>
+<form class="who" id="f"><label class="mk" for="n">Mozza para:</label><input id="n" maxlength="14" autocomplete="off" placeholder="tu nombre" aria-label="Mozza para: tu nombre"><button class="pill">Pedir con mi vaso</button></form>
+<div class="tools"><div class="row tx" role="group" aria-label="Vaso"><button data-k="hot" aria-pressed="true">Caliente</button><button data-k="cold" aria-pressed="false">Frío</button><button id="un" aria-label="Deshacer">Deshacer</button></div>
+<div class="row" id="st" role="group" aria-label="Lápiz y sellos"></div><div class="row" id="co" role="group" aria-label="Color"></div></div></div>
+<div id="ln" style="position:relative">
+<section class="say"><svg class="ink" id="ink" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" pathLength="1" fill="none" stroke="#3D9BEA" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M640 -20C700 120 930 60 900 210S560 250 600 380S860 420 820 560S330 470 200 610S90 860 260 820S330 640 200 700S30 900 420 930S700 900 720 1020"/></svg><div class="w"><h2>No sos el pedido 47.</h2><p>Acá te preguntamos cómo te llamás, y lo escribimos a mano. A veces sale mal escrito. También es parte.</p></div></section>
+<section class="in" id="adentro"><div class="w"><h2>¿Y qué va adentro?</h2><div class="sh" id="sh"></div></div></section></div>
+<section class="wall" id="muro"><div class="w"><h2>El muro</h2><button class="pill" id="pin" style="margin-top:24px">Pegar mi vaso</button><div class="tb" id="tb"></div></div></section>
+<section class="cm" id="campus"><div class="w"><h2>¿Dónde lo recogés?</h2><div class="cps" data-campus></div></div></section>
+</main>
+<footer><div class="w"><p class="bl" id="fn">Mozza para vos</p><div class="lg" data-logo></div><a href="https://www.instagram.com/mozzacoffee.bo/" target="_blank" rel="noopener">@mozzacoffee.bo</a><button class="pill" data-order="" style="background:#3D9BEA;color:var(--nv)">Pedir por WhatsApp</button></div></footer>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script><script src="js/data.js"></script><script src="js/kit.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as Z from './js/mozza3d.js';
+const T=Z.T,M=MOZZA,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const COL=['#17141c','#E4342B','#FF8A1F','#1D21A9','#1F9A4D'],SV={pen:'<path d="M4 20l1-5L16 4l4 4L9 19z"/>',heart:'<path d="M12 20C2 13 3 5 8 5c3 0 4 3 4 3s1-3 4-3c5 0 6 8-4 15z"/>',star:'<path d="M12 3l3 6 6 1-5 4 2 7-6-4-6 4 2-7-5-4 6-1z"/>',smile:'<path d="M12 3a9 9 0 100 18 9 9 0 000-18zM8 14c2 4 6 4 8 0M9 9v1M15 9v1"/>',bolt:'<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>'};
+let color=COL[0],tool='pen',strokes=[],name='',kind='hot',drink='flatwhite',touched=false;
+$('#co').innerHTML=COL.map((c,i)=>`<button type="button" class="c" style="--c:${c}" data-c="${c}" aria-pressed="${!i}" aria-label="Color ${i+1}"><i></i></button>`).join('');
+$('#st').innerHTML=Object.entries(SV).map(([k,p])=>`<button type="button" data-t="${k}" aria-pressed="${k==='pen'}" aria-label="${{pen:'Lápiz',heart:'Corazón',star:'Estrella',smile:'Carita',bolt:'Rayo'}[k]}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">${p}</svg></button>`).join('');
+const press=(sel,b)=>$$(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));
+$('#co').onclick=e=>{const b=e.target.closest('button');if(b){color=b.dataset.c;press('#co button',b)}};$('#st').onclick=e=>{const b=e.target.closest('button');if(b){tool=b.dataset.t;press('#st button',b)}};
+/* layer */
+const L=document.createElement('canvas');L.width=2048;L.height=900;const lx=L.getContext('2d');lx.lineCap=lx.lineJoin='round';
+const P={};for(const k in SV)P[k]=[...SV[k].matchAll(/d="([^"]+)"/g)].map(m=>new Path2D(m[1]));
+function one(s){lx.strokeStyle=lx.fillStyle=s.c;if(s.k==='pen'){lx.lineWidth=17;lx.beginPath();s.p.forEach(([x,y],i)=>i?lx.lineTo(x,y):lx.moveTo(x,y));if(s.p.length===1)lx.lineTo(s.p[0][0]+.1,s.p[0][1]);lx.stroke()}else{lx.save();lx.translate(s.x,s.y);lx.rotate(s.r);lx.scale(8,8);lx.translate(-12,-12);lx.lineWidth=2;P[s.k].forEach(p=>{if(s.k!=='smile')lx.fill(p);lx.stroke(p)});lx.restore()}}
+let dirty=true;const redraw=()=>{lx.clearRect(0,0,2048,900);strokes.forEach(one);dirty=true};
+/* cup */
+const S=Z.stage($('#cv'),{z:11,fov:26});const G=new T.Group();S.scene.add(G);let cup;const st={ry:Math.PI-.28,try_:Math.PI-.28,rx:.27,sc:1,pop:1,y:0};
+function build(anim=1){const old=cup;cup=kind==='hot'?Z.hotCup({name,color:'#1D3F94',coffee:M.drink(drink).kind==='hot'?M.drink(drink).top:'#A9662F'}):Z.drinkCup(drink,{name,color:'#1668B8'});if(!cup.userData.liq)cup.scale.setScalar(1.08);G.add(cup);dirty=true;
+  if(old){G.remove(old);Z.dispose(old)}if(anim&&!calm){st.pop=.7;gsap.to(st,{pop:1,duration:1,ease:'elastic.out(1,.5)'});st.try_+=Math.PI*2}}
+let k=1,cy=0,cx=0,sp=0;S.onResize=()=>{const vh=Math.tan(13*Math.PI/180)*11,vw=vh*S.camera.aspect,m=S.w<=900;k=m?Math.min(vh*.37,vw*.74):Math.min(vh*.6,vw*.42);cy=m?vh*.24:vh*.0;cx=0;fit()};
+S.onFrame=(t,dt)=>{st.ry+=(st.try_-st.ry)*Math.min(1,dt*6);G.rotation.set(st.rx+Math.sin(t*.7)*.02,st.ry+(drawing?0:Math.sin(t*.6)*.05),drawing?0:Math.sin(t*.9)*.025);G.scale.setScalar(k*st.pop);G.position.set(cx,cy+(drawing?0:Math.sin(t*1.2)*.05)+sp*4,0);if(dirty){cup.userData.wrap.paint(name,L);dirty=false}cup.userData.cubes.forEach(c=>c.position.y=c.userData.y+Math.sin(t*1.6+c.userData.p)*.018)};
+/* draw */
+const cv=$('#cv'),ray=new T.Raycaster,v2=new T.Vector2;const hit=e=>{const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,S.camera);const h=ray.intersectObject(cup.userData.dec)[0];return h?[((h.uv.x+.5)%1)*2048,(1-h.uv.y)*900]:null};
+let drawing=null,spin=null;const touch=()=>{if(touched)return;touched=true;clearInterval(demo);gsap.to('#hint',{opacity:0,scale:.8,duration:.4});if(!$('#n').value)setName('')};
+cv.addEventListener('touchstart',e=>{if(hit(e.touches[0]))e.preventDefault()},{passive:false});
+cv.addEventListener('pointerdown',e=>{const h=hit(e);cv.setPointerCapture(e.pointerId);if(h){touch();if(tool==='pen'){drawing={k:'pen',c:color,p:[h]};strokes.push(drawing);one(drawing);dirty=true}else{strokes.push({k:tool,c:color,x:h[0],y:h[1],r:Math.random()*.6-.3});redraw();if(!calm)gsap.fromTo(st,{pop:.93},{pop:1,duration:.7,ease:'elastic.out(1.2,.4)'})}}else spin=[e.clientX,st.try_]});
+cv.addEventListener('pointermove',e=>{if(drawing){const evs=e.getCoalescedEvents?.()||[];for(const q of evs.length?evs:[e]){const h=hit(q);if(!h)continue;const p=drawing.p,l=p.at(-1);if(Math.abs(h[0]-l[0])>900){drawing={k:'pen',c:color,p:[h]};strokes.push(drawing);continue}p.push(h);lx.strokeStyle=color;lx.lineWidth=17;lx.beginPath();lx.moveTo(...l);lx.lineTo(...h);lx.stroke()}dirty=true}else if(spin)st.try_=spin[1]+(e.clientX-spin[0])*.012;else if(e.pointerType==='mouse')cv.classList.toggle('pen',!!hit(e))});
+const end=()=>{drawing=spin=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+$('#un').onclick=()=>{strokes.pop();redraw()};
+/* name */
+const wn=$('#wn');function fit(){wn.style.transform='none';const w=wn.offsetWidth||1;const s=Math.min(innerWidth*.96/w,innerHeight*(innerWidth<=900?.3:.62)/200);wn.style.transform=`translateY(${innerWidth<=900?-S.h*.1:-S.h*.02}px) scale(${s}) rotate(-4deg)`}
+function setName(n){name=n;wn.textContent=n||'vos';$('#fn').textContent='Mozza para '+(n||'vos');dirty=true;fit()}
+$('#n').addEventListener('input',e=>{touch();setName(e.target.value.trim());st.try_=Math.PI-.05+Math.round((st.try_-Math.PI)/(2*Math.PI))*2*Math.PI});$('#n').addEventListener('focus',touch);
+const D=['Nito','Vale','Santi','Tu crush','Dani'];let di=0,dc=0,dw=0;const demo=setInterval(()=>{const n=D[di];if(calm){setName(n);clearInterval(demo);return}if(dc<n.length)setName(n.slice(0,++dc));else if(++dw>11){dw=0;dc=0;di=(di+1)%D.length}},150);
+$('#f').onsubmit=e=>{e.preventDefault();Mozza.order({drink,name:$('#n').value.trim(),note:strokes.length?'Le hice un dibujo a mi vaso':''})};
+$$('[data-k]').forEach(b=>b.onclick=()=>{kind=b.dataset.k;press('[data-k]',b);drink=kind==='hot'?'flatwhite':'achachairu';build();mark()});
+/* drinks */
+const DR=['achachairu','flatwhite','caramel','matcha','coldbrew','pumpkin'];$('#sh').innerHTML=DR.map(d=>`<button data-d="${d}"><img src="img/r/${d}.webp" alt="" loading="lazy"><b>${M.drink(d).name}</b><span>${M.bs(M.drink(d).price)}</span></button>`).join('');const mark=()=>$$('#sh button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===drink));mark();
+$('#sh').onclick=e=>{const b=e.target.closest('button');if(!b)return;drink=b.dataset.d;kind=M.drink(drink).kind;press('[data-k]',$(`[data-k=${kind}]`));build();mark();Mozza.order({drink,name:$('#n').value.trim(),note:strokes.length?'Le hice un dibujo a mi vaso':''})};
+/* wall */
+const tb=$('#tb');let zi=5;const PH=[['img/nito.webp','para Nito',8,8,-6],['img/patio.webp','achachairú al sol',36,2,4],['img/stack.webp','lunes, 7:58',66,10,-3],['img/pumpkin.webp','para el frío',50,44,7]];
+function po(src,tx,x,y,r,mine){const d=document.createElement('div');d.className='po';d.innerHTML=`<img alt="" src="${src}"><p></p>`;d.querySelector('p').textContent=tx;const m=innerWidth<=700;d.style.left=(m?[4,46,6,46,24][tb.children.length%5]:x)+'%';d.style.top=(m?[0,8,48,54,26][tb.children.length%5]:y)+'%';d.style.zIndex=mine?++zi:1;tb.append(d);gsap.set(d,{rotate:r});let s=null,X=0,Y=0,vx=0,px=0;
+  d.onpointerdown=e=>{s=[e.clientX-X,e.clientY-Y];px=e.clientX;d.setPointerCapture(e.pointerId);d.style.zIndex=++zi;gsap.to(d,{scale:1.08,duration:.25})};d.onpointermove=e=>{if(!s)return;X=e.clientX-s[0];Y=e.clientY-s[1];vx=e.clientX-px;px=e.clientX;gsap.to(d,{x:X,y:Y,rotate:r+vx*.7,duration:.18,overwrite:'auto'})};d.onpointerup=d.onpointercancel=()=>{if(!s)return;s=null;gsap.to(d,{scale:1,rotate:r,duration:.8,ease:'elastic.out(1,.5)'})};return d}
+PH.forEach(p=>po(...p));try{const s=JSON.parse(localStorage.mzCup||'null');if(s)po(s.i,s.t,22,40,-9,1)}catch{}
+$('#pin').onclick=()=>{const keep=[S.camera.aspect,st.ry,G.position.clone()];const c=document.createElement('canvas');c.width=480;c.height=552;const r=S.r;const dpr=r.getPixelRatio();r.setPixelRatio(1);r.setSize(480,552,false);S.camera.aspect=480/552;S.camera.updateProjectionMatrix();G.position.set(0,0,0);G.scale.setScalar(1.55);G.rotation.set(.16,Math.PI-.1,-.06);cup.userData.wrap.paint(name,L);r.render(S.scene,S.camera);const x=c.getContext('2d');x.fillStyle='#3D9BEA';x.fillRect(0,0,480,552);x.drawImage(r.domElement,0,0);r.setPixelRatio(dpr);S.size();const i=c.toDataURL('image/jpeg',.85),t='para '+(name||'vos');try{localStorage.mzCup=JSON.stringify({i,t})}catch{}
+  const d=po(i,t,24+Math.random()*20,22+Math.random()*16,Math.random()*16-8,1);if(!calm)gsap.from(d,{y:-500,rotate:40,duration:1,ease:'bounce.out'})};
+build(0);setName('');document.fonts.load('64px Marker').then(()=>{dirty=true;fit()});S.start();window.S2={strokes,redraw,st};
+/* scroll */
+ScrollTrigger.create({trigger:'#hero',start:'top top',end:'bottom top',onUpdate:s=>{sp=s.progress;if(!touched)st.try_=Math.PI-.28+s.progress*4}});
+if(!calm){gsap.fromTo('#ink path',{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'.say',start:'top 85%',end:'bottom 45%',scrub:.5}});gsap.from('.say h2',{rotate:-7,x:-120,opacity:0,duration:1,ease:'back.out(1.4)',scrollTrigger:{trigger:'.say h2',start:'top 85%'}});
+gsap.from('.sh button',{x:300,rotate:8,opacity:0,stagger:.07,duration:.9,ease:'back.out(1.2)',scrollTrigger:{trigger:'.sh',start:'top 88%'}});gsap.from('.po',{y:-700,opacity:0,duration:1.1,stagger:.12,ease:'bounce.out',scrollTrigger:{trigger:'#tb',start:'top 75%'}});gsap.from('.cp',{y:90,rotate:i=>i-1<0?-4:4,opacity:0,stagger:.1,duration:.8,ease:'back.out(1.4)',scrollTrigger:{trigger:'.cps',start:'top 85%'}})}
+else $('#ink path').removeAttribute('pathLength');
+addEventListener('resize',fit);
+</script></body></html>
