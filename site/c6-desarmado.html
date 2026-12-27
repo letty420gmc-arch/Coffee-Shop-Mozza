@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mozza Coffee: Desarmado</title>
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#FFB2C6;--ink:#4A0D22;--ac:#E8480C;--on:#fff;--df:Dela;--r:10px;--mz-a:#4A0D22;--mz-on:#fff}
+.film{height:720svh;position:relative}.film .stage{position:sticky;top:0}.stage>canvas{cursor:grab;touch-action:pan-y}
+.wd{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#E8480C;font-size:min(18vw,40svh);padding-bottom:25svh;line-height:.78;text-align:center;white-space:nowrap}.wd span{display:block;will-change:transform}
+.hi{position:absolute;z-index:4;left:var(--px);bottom:clamp(28px,7vh,70px);width:min(330px,30vw)}.hi p{font-size:clamp(17px,1.4vw,20px);line-height:1.4;font-weight:500;margin-bottom:18px}
+.st{position:absolute;z-index:4;top:50%;width:min(34vw,470px);transform:translateY(-50%);opacity:0;visibility:hidden}.st:nth-of-type(odd){left:var(--px)}.st:nth-of-type(even){right:var(--px);text-align:right}.st h2{font-size:clamp(36px,5.4vw,86px);color:#E8480C;line-height:.98}.st p{font-size:clamp(17px,1.45vw,21px);line-height:1.42;font-weight:500;margin-top:16px}.st:nth-of-type(even) p{margin-left:auto}.st p{max-width:30ch}
+.fin{position:absolute;z-index:5;inset:auto 0 clamp(28px,7vh,64px);display:grid;justify-items:center;gap:16px;opacity:0;visibility:hidden;text-align:center}.fin h2{position:absolute;clip-path:inset(50%)}
+.eq{background:#E8480C;color:#fff;overflow:hidden}.eq h2,.cm h2,.ft h2{font-size:clamp(40px,8vw,124px)}
+.sum{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:clamp(40px,6vw,90px) 0 0}.sum b{font:400 clamp(30px,5vw,80px)/1 Dela;color:#FFB2C6}.sum figure{margin:0;flex:1;text-align:center;font-weight:600;font-size:clamp(14px,1.3vw,19px)}.sum img{height:clamp(90px,16vw,240px);width:auto;max-width:100%;object-fit:contain;margin:0 auto 18px}.sum figure:last-child img{height:clamp(150px,25vw,380px)}
+.mn{background:#fff}.rw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:46px}.rw button{border:0;background:var(--c);color:var(--i);border-radius:10px;padding:20px 16px;min-height:clamp(300px,31vw,440px);display:flex;flex-direction:column;justify-content:flex-end;text-align:start;overflow:hidden;position:relative;font-weight:600}.rw img{position:absolute;left:50%;top:18px;height:62%;width:auto;max-width:none;translate:-50% 0;transition:transform .7s cubic-bezier(.2,1.5,.3,1)}.rw button:hover img{transform:translateY(-14px) rotate(9deg)}.rw b{font:400 clamp(18px,1.7vw,26px)/1.05 Dela}
+.cm{background:#4A0D22;color:#FFB2C6;--cb:#FFB2C6;--ci:#4A0D22}.ft{background:#4A0D22;color:#FFB2C6;padding-top:20px}.ft .lg{width:min(70vw,720px);margin:0 0 50px;color:#E8480C}
+@media(max-width:900px){.wd{font-size:25vw;padding-bottom:26svh}.hi{left:18px;right:18px;width:auto;bottom:calc(var(--safe) + 62px)}.hi p{max-width:30ch}.st,.st:nth-of-type(even){left:18px;right:18px;top:auto;bottom:calc(var(--safe) + 66px);width:auto;text-align:left;transform:none}.st p,.st:nth-of-type(even) p{margin:10px 0 0;max-width:34ch}.st h2{font-size:11vw}.fin{bottom:calc(var(--safe) + 90px)}.fin h2{position:static;clip-path:none;font-size:8.4vw;color:#4A0D22}.stage::after{content:'';position:absolute;z-index:3;inset:auto 0 0;height:46%;background:linear-gradient(#FFB2C600,#FFB2C6 46%);pointer-events:none}
+.sum{flex-wrap:wrap}.sum figure{flex:1 1 38%}.sum figure:last-child{flex-basis:100%}.rw{grid-template-columns:repeat(2,minmax(0,1fr))}.rw button{min-height:290px}.rw button:first-child{grid-column:1/-1}}
+</style></head><body>
+<main><div class="film" id="film"><div class="stage" id="stage"><h1 class="vh">Americano de achachairú, desarmado</h1><div class="wd d" id="wd" aria-hidden="true"><span>Acha</span><span>chairú</span></div><canvas id="cv" aria-hidden="true"></canvas>
+<div class="nav"><div class="lg" data-logo></div><a href="#menu">Menú</a><a href="#campus">Campus</a><button class="pill" data-order="">Pedir</button></div>
+<div class="hi" id="hi"><p>Bajá y te lo desarmamos, pieza por pieza. Arrastralo para girarlo.</p><button class="pill" data-order="achachairu">Pedir uno entero</button></div>
+<div class="st"><h2 class="d">La fruta</h2><p>Achachairú de Santa Cruz: cáscara naranja, pulpa blanca, dulce con un golpecito ácido.</p></div>
+<div class="st"><h2 class="d">El espresso</h2><p>Recién extraído y todavía caliente cuando toca el hielo.</p></div>
+<div class="st"><h2 class="d">Muuuucho hielo</h2><p>No es relleno. Es Santa Cruz a las tres de la tarde.</p></div>
+<div class="st"><h2 class="d">La esencia</h2><p>La hacemos en Mozza. Es lo que le da el color, y lo que te hace volver.</p></div>
+<div class="fin" id="fin"><h2 class="d">Y todo junto, así</h2><button class="pill" data-order="achachairu">Pedir por WhatsApp</button></div></div></div>
+<section class="sec eq"><div class="w"><h2 class="d">La cuenta es fácil</h2><div class="sum" id="sum"><figure><img src="img/r/p_achachairu.webp" alt="Achachairú">Fruta</figure><b>+</b><figure><img src="img/r/p_bean.webp" alt="Grano de café">Espresso</figure><b>+</b><figure><img src="img/r/p_ice.webp" alt="Cubo de hielo" style="filter:brightness(1.5) contrast(1.3)">Hielo</figure><b>=</b><figure><img src="img/r/achachairu.webp" alt="Americano de achachairú">El que todos piden</figure></div></div></section>
+<section class="sec mn" id="menu"><div class="w"><h2 class="d" style="font-size:clamp(40px,8vw,124px);color:#E8480C">¿Cuál armamos?</h2><div class="rw" id="rw"></div></div></section>
+<section class="sec cm" id="campus"><div class="w"><h2 class="d">Lo armamos acá</h2><div class="cps" data-campus></div></div></section></main>
+<footer class="ft"><div class="w"><div class="lg" data-logo></div><div class="row"><a href="https://www.instagram.com/mozzacoffee.bo/" target="_blank" rel="noopener">@mozzacoffee.bo</a><button class="pill" data-order="">Pedir por WhatsApp</button></div></div></footer>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script><script src="js/data.js"></script><script src="js/kit.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as Z from './js/mozza3d.js';
+const T=Z.T,M=MOZZA,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],mix=(a,b,k)=>a+(b-a)*k,cl=x=>Math.max(0,Math.min(1,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+$('#rw').innerHTML=[['caramel','#F4B42B','#3B1A06'],['matcha','#4E8A2C','#fff'],['coldbrew','#4A0D22','#FFB2C6'],['flatwhite','#1D21A9','#fff'],['pumpkin','#E8480C','#fff']].map(([i,c,k])=>{const d=M.drink(i);return`<button data-order="${i}" style="--c:${c};--i:${k}"><img src="img/r/${i}.webp" alt="" loading="lazy"><b>${d.name}</b><span>${M.bs(d.price)}</span></button>`}).join('');
+const S=Z.stage($('#cv'),{z:14,fov:26});const G=new T.Group();S.scene.add(G);
+const d=M.drink('achachairu'),cup=Z.coldCup(d,{color:'#1668B8'});G.add(cup);const U=cup.userData,H=U.H,liq=U.liq,top=U.top;const ch=cup.children,base=ch[1];
+const drops=ch.find(c=>c.isInstancedMesh);
+/* the drink splits into essence (bottom) and espresso (top) */
+const rad=y=>.7+.32*((y+H/2)/H)-.04;const slab=(a,b,col,extra={})=>{const g=new T.Group(),r0=rad(a),r1=rad(b),h=b-a,rr=.09,p=[];p.push(new T.Vector2(0,-h/2));for(let i=0;i<=8;i++){const t=i/8*Math.PI/2;p.push(new T.Vector2(r0-rr+Math.sin(t)*rr,-h/2+rr-Math.cos(t)*rr))}for(let i=0;i<=8;i++){const t=i/8*Math.PI/2;p.push(new T.Vector2(r1-rr+Math.cos(t)*rr,h/2-rr+Math.sin(t)*rr))}p.push(new T.Vector2(0,h/2));const m=new T.Mesh(new T.LatheGeometry(p,96),new T.MeshPhysicalMaterial({color:col,roughness:.12,clearcoat:1,clearcoatRoughness:.05,...extra}));g.add(m);g.userData={m,y:(a+b)/2};g.position.y=(a+b)/2;return g};
+const yb=-H/2+.09,ym=.02,yt=H*.36;const ess=slab(yb,ym,'#F0701E',{emissive:'#c23c00',emissiveIntensity:.35}),esp=slab(ym,yt,'#F6B67E',{emissive:'#3a1004',emissiveIntensity:.1});cup.add(ess,esp);
+const c0=new T.Color('#F5B07A'),c1=new T.Color('#4B1B08'),e0=new T.Color('#F08A4B'),e1=new T.Color('#F2650F');
+/* bubbles held in the essence */
+const bub=[];for(let i=0;i<14;i++){const b=new T.Mesh(new T.SphereGeometry(.03+Math.random()*.06,16,12),ess.userData.m.material);b.userData={a:Math.random()*6.3,r:.9+Math.random()*.5,y:(Math.random()-.5)*1,s:.3+Math.random()};ess.add(b);bub.push(b)}
+/* fruit above */
+const fr=new T.Group();cup.add(fr);const F=[[Z.achachairu(),-.62,.35,1.15],[Z.achaHalf(),.55,.1,1.25],[Z.achachairu(),.15,-.2,.8],[Z.leaf(),-.2,.75,1]];F.forEach(([m,x,y,s],i)=>{m.position.set(x,y,i===2?.6:0);m.scale.setScalar(s);m.rotation.set(i===1?1.0:.3*i,i,i===1?.3:.4-i*.5);fr.add(m)});
+const cubes=U.cubes;const cr=Z.rng(4);cubes.forEach((c,i)=>{const a=i/cubes.length*6.283;c.userData.b=c.position.clone();c.userData.e=[Math.cos(a)*(1.05+cr()*.3),(cr()-.5)*.7,Math.sin(a)*(1.05+cr()*.3)]});
+const more=[];for(let i=0;i<7;i++){const c=Z.ice(),a=i/7*6.283+.4;c.userData.e=[Math.cos(a)*(.35+cr()*.35),(cr()-.5)*.9,Math.sin(a)*.6];c.userData.b=new T.Vector3((cr()-.5)*.7,.2,(cr()-.5)*.7);c.rotation.set(cr()*3,cr()*3,cr()*3);cup.add(c);more.push(c)}
+const sp=Z.splash('#F2650F');cup.add(sp);
+let P=0,sp2=0,k=1,mob=false,vh=1,vw=1,rot=0,trot=0,vel=0;S.onResize=()=>{vh=Math.tan(13*Math.PI/180)*14;vw=vh*S.camera.aspect;mob=S.w<=900;k=mob?Math.min(vh*.36,vw*.62):Math.min(vh*.58,vw*.36)};
+// piece offsets when open
+const off={cup:-3.5,ess:-1.55,ice:.65,esp:2.35,fr:4.6};const foc=[4.6,2.55,.75,-1.6];
+S.onFrame=(t,dt)=>{sp2+=(P-sp2)*Math.min(1,dt*9);const p=sp2,o=ss(.06,.2,p)*(1-ss(.84,.93,p)),op=o>.004;
+  const seg=cl((p-.2)/.62)*4,i=Math.min(3,Math.floor(seg)),f=ss(.72,1,seg-i);let fy=mix(foc[i],foc[Math.min(3,i+1)],f);fy=fy*o*ss(.12,.24,p);
+  liq.visible=top.visible=base.visible=!op;ess.visible=esp.visible=op;ess.position.y=ess.userData.y+(off.ess-ess.userData.y)*o;esp.position.y=esp.userData.y+(off.esp-esp.userData.y)*o;esp.userData.m.material.color.lerpColors(c0,c1,ss(0,.35,o));ess.userData.m.material.color.lerpColors(e0,e1,o);
+  ess.rotation.z=Math.sin(t*.7)*.07*o;esp.rotation.z=-Math.sin(t*.6+1)*.09*o;ess.scale.set(1+.18*o,1,1+.18*o);esp.scale.set(1+.12*o,1,1+.12*o);
+  bub.forEach(b=>{const u=b.userData;b.visible=o>.3;b.position.set(Math.cos(u.a+t*.3)*u.r,u.y+Math.sin(t*u.s+u.a)*.12,Math.sin(u.a+t*.3)*u.r);b.scale.setScalar(ss(.3,1,o))});
+  cubes.forEach((c,j)=>{const e=c.userData.e,b=c.userData.b;c.position.set(mix(b.x,e[0],o),mix(b.y,off.ice+e[1]+Math.sin(t+j)*.06,o),mix(b.z,e[2],o));c.rotation.x+=dt*.25*o});more.forEach((c,j)=>{const e=c.userData.e;c.visible=op;c.scale.setScalar(.2+.9*o);c.position.set(e[0],mix(.4,off.ice+e[1]+Math.sin(t*1.1+j*2)*.07,o),e[2]);c.rotation.y+=dt*.3});
+  [U.dec].forEach(()=>{});const cy=off.cup*o;ch.forEach(c=>{if([liq,base,top,ess,esp,fr,sp].includes(c)||cubes.includes(c)||more.includes(c))return;c.userData.y0??=c.position.y;c.position.y=c.userData.y0+cy});
+  fr.visible=o>.01;fr.position.y=mix(1.5,off.fr,o)+Math.sin(t*.8)*.06;fr.scale.setScalar(Math.max(.01,ss(0,.7,o))*1.2);fr.rotation.y=t*.25;F.forEach(([m],j)=>m.rotation.y+=dt*(.3+.1*j));
+  const g=ss(.9,.985,p);sp.visible=g>.02;if(sp.visible){sp.userData.update(t,g);sp.rotation.y=t*.25}
+  if(!dr)trot+=dt*.12;rot+=(trot-rot)*.09;G.rotation.set(mix(.2,.12,o),0,mix(-.1,-.05,o));cup.rotation.y=Math.sin(rot)*(o<.5&&!dr?.5:0)+(o>=.5||dr?rot*.8:0)*ss(0,1,1);
+  cup.rotation.y=mix(Math.sin(t*.5)*.35,rot,Math.max(o,dg));const slam=p>.92?Math.exp(-(p-.92)*60)*.25*Math.sin((p-.92)*200):0;const z=mix(k,k*(mob?.9:1.02),o)*(1+slam);G.scale.setScalar(z);const side=op?(i%2?1:-1)*(mob?0:.3)*o:0;px+=((side*vw*(1-ss(.8,.88,p)))-px)*Math.min(1,dt*4);G.position.set(px,(mob?vh*.24:0)-fy*z+Math.sin(t)*.04+(p>.9?vh*.08:0),0)};
+let px=0,dr=null,dg=0;const cv=$('#cv');cv.addEventListener('pointerdown',e=>{dr=[e.clientX,trot];gsap.to({v:dg},{v:1,duration:.4,onUpdate(){dg=this.targets()[0].v}});if(dg<.05)rot=trot=Math.sin(performance.now()/2000)*.35;dr[1]=trot;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(dr)trot=dr[1]+(e.clientX-dr[0])*.012});const up=()=>dr=null;cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+const sts=$$('.st');let act=-2;function show(n){if(n===act)return;act=n;sts.forEach((s,i)=>{const on=i===n;gsap.to(s,{autoAlpha:on?1:0,duration:.35,overwrite:true});if(on&&!calm){gsap.fromTo(s.firstElementChild,{y:70,rotate:i%2?5:-5},{y:0,rotate:0,duration:.8,ease:'back.out(1.7)'});gsap.fromTo(s.lastElementChild,{y:30},{y:0,duration:.7,ease:'power3.out'})}});gsap.to('#fin',{autoAlpha:n===9?1:0,duration:.35});gsap.to('#hi',{autoAlpha:n===-1?1:0,duration:.3})}
+ScrollTrigger.create({trigger:'#film',start:'top top',end:'bottom bottom',onUpdate:s=>{const p=P=s.progress;const q=ss(.05,.18,p)*(1-ss(.86,.94,p));$$('#wd span').forEach((e,i)=>e.style.transform=`translateX(${(i?1:-1)*q*110}vw)`);show(p<.07?-1:p<.19?-3:p<.82?Math.min(3,Math.floor((p-.2+.02)/.62*4)):p>.93?9:-3)}});
+show(-1);document.fonts.ready.then(()=>S.start());
+if(!calm){gsap.from('#sum>*',{y:140,rotate:i=>i%2?90:-20,opacity:0,stagger:.09,duration:.9,ease:'back.out(1.6)',scrollTrigger:{trigger:'#sum',start:'top 82%'}});gsap.from('#rw button',{yPercent:50,opacity:0,stagger:.07,duration:.8,ease:'back.out(1.3)',scrollTrigger:{trigger:'#rw',start:'top 85%'}});gsap.from('.cp',{y:90,opacity:0,stagger:.1,duration:.7,ease:'back.out(1.4)',scrollTrigger:{trigger:'.cps',start:'top 88%'}})}
+</script></body></html>

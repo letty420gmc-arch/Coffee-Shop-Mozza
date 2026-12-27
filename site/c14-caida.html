@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mozza Coffee: Caída libre</title>
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#0E5A3A;--ink:#D4F56A;--ac:#FF6A13;--on:#fff;--df:Unb;--r:22px;--mz-a:#FF6A13;--mz-on:#fff}
+.d{font-weight:900;letter-spacing:-.055em}
+.film{position:relative}.fx{position:sticky;top:0;height:100svh;margin-bottom:-100svh;z-index:3;pointer-events:none}.fx canvas{position:absolute;inset:0;width:100%;height:100%}
+.z{position:relative;padding:46svh 0 30svh;background:var(--b);color:var(--c)}.fx+*+*+.z{padding-top:50svh}.z.l{padding-bottom:34svh}
+.p{display:block;width:max-content;max-width:100%;font:900 min(17.5vw,34svh)/.8 Unb;letter-spacing:-.07em;white-space:nowrap;will-change:transform;margin:0 3vw 34svh}.p.r{margin-left:auto}.p:last-of-type{margin-bottom:0}
+.z p{position:absolute;font-weight:500;font-size:clamp(18px,1.6vw,23px);line-height:1.4;width:min(330px,60vw);z-index:4}.pin{position:absolute;z-index:4;left:var(--px);top:100px;width:min(330px,60vw)}
+.end{position:relative;height:100svh;min-height:600px;background:#FFCB1F;color:#7A2A00;overflow:hidden}.end h2{position:absolute;left:0;right:0;top:12svh;text-align:center;font-size:min(19vw,38svh);line-height:.8;white-space:nowrap}.end .b{position:absolute;z-index:4;left:var(--px);bottom:clamp(30px,7vh,70px);width:min(300px,27vw)}.end .b p{font-weight:500;font-size:clamp(17px,1.4vw,20px);line-height:1.4;margin-bottom:16px}
+.otr{background:#FF6A13;color:#fff;overflow:hidden}.otr h2,.cm h2{font-size:clamp(40px,8vw,130px)}.sh{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:clamp(50px,6vw,90px)}.sh button{border:0;background:none;color:#fff;font-weight:600;padding:0;text-align:center;font-size:clamp(16px,1.3vw,19px)}.sh img{width:100%;margin-bottom:18px;transition:transform .5s cubic-bezier(.2,1.7,.4,1)}.sh button:hover img{transform:translateY(-22px) rotate(-7deg)}.sh b{display:block;font:900 clamp(17px,1.55vw,25px)/1.1 Unb;letter-spacing:-.05em;margin-bottom:4px}
+.cm{background:#1D21A9;color:#fff;--cb:#fff}.cm .cp h3{font-weight:900;letter-spacing:-.07em;font-size:clamp(38px,4.4vw,66px)}.ft{background:#1D21A9;color:#fff;padding-top:0}
+@media(max-width:900px){.p{font-size:19vw;margin-bottom:22svh}.z{padding:32svh 0 20svh}.z:not(:first-of-type) p{bottom:4svh!important}.end .b{left:18px;right:18px;width:auto;bottom:calc(var(--safe) + 60px)}.end .b p{max-width:30ch;margin-bottom:12px}.end h2{top:100px;font-size:19vw}.sh{display:flex;overflow-x:auto;margin-inline:-18px;padding:24px 18px;scroll-snap-type:x mandatory;scrollbar-width:none}.sh button{flex:0 0 56vw;scroll-snap-align:center}}
+</style></head><body>
+<main><div class="film" id="film"><div class="fx"><canvas id="cv" aria-hidden="true"></canvas></div><h1 class="vh">Caída libre: del árbol al vaso</h1>
+<div class="nav" style="z-index:5"><div class="lg" data-logo></div><a href="#otros">Otros</a><a href="#campus">Campus</a><button class="pill" data-order="">Pedir</button></div>
+<div class="z" style="--b:#0E5A3A;--c:#D4F56A"><p style="left:var(--px);top:24svh;color:#fff">Un achachairú maduro se suelta solo. Seguilo.</p><span class="p r">Cae</span><span class="p">del árbol</span></div>
+<div class="z" style="--b:#FFA9C6;--c:#B00E3C"><span class="p r" data-add="bean">Suma</span><span class="p">un café</span><p style="right:var(--px);bottom:12svh;color:#5E0A26">En la barra se le pega un espresso recién hecho.</p></div>
+<div class="z l" style="--b:#1D21A9;--c:#7FD0FF"><span class="p r" data-add="ice">Agarra</span><span class="p">hielo</span><span class="p r">y más</span><p style="left:var(--px);bottom:14svh;color:#fff">Muuuucho hielo. Afuera hace calor.</p></div>
+<div class="end" id="end"><h2 class="d">¡Plof!</h2><div class="b"><p>Americano de achachairú. Cayó justo donde tenía que caer.</p><button class="pill" data-order="achachairu">Atajar el mío</button></div></div></div>
+<section class="sec otr" id="otros"><div class="w"><h2 class="d">Estos también caen bien</h2><div class="sh" id="sh"></div></div></section>
+<section class="sec cm" id="campus"><div class="w"><h2 class="d">Caé cuando quieras</h2><div class="cps" data-campus></div></div></section></main>
+<footer class="ft"><div class="w row"><div class="lg" data-logo style="width:150px"></div><a href="https://www.instagram.com/mozzacoffee.bo/" target="_blank" rel="noopener">@mozzacoffee.bo</a><button class="pill" data-order="">Pedir por WhatsApp</button></div></footer>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script><script src="js/data.js"></script><script src="js/kit.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as Z from './js/mozza3d.js';
+const T=Z.T,M=MOZZA,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],mix=(a,b,k)=>a+(b-a)*k,cl=x=>Math.max(0,Math.min(1,x));
+$('#sh').innerHTML=['caramel','matcha','coldbrew','pumpkin','flatwhite'].map(i=>{const d=M.drink(i);return`<button data-order="${i}"><img src="img/r/${i}.webp" alt="" loading="lazy"><b>${d.short}</b>${M.bs(d.price)}</button>`}).join('');
+const S=Z.stage($('#cv'),{z:20,fov:24}),vh=Math.tan(12*Math.PI/180)*20;let vw=1,mob=false;
+/* the travelling party: fruit, then a bean, then ice */
+const mk=(m,s,add,lag,side)=>{const g=new T.Group();g.add(m);S.scene.add(g);g.userData={m,s,add,lag,side,k:add?0:1,ry:0};return g};const lf=Z.leaf();lf.scale.setScalar(.75);lf.position.set(.24,.68,0);lf.rotation.set(.3,.5,-1.0);const ach=Z.achachairu();ach.add(lf);
+const A=[mk(ach,2.15,null,0,0),mk(Z.bean(),1.75,'bean',.07,1),mk(Z.ice(),2.0,'ice',.1,-1),mk(Z.ice(),1.7,'ice',.17,.9),mk(Z.bean(),1.45,'bean',.2,-1.1),mk(Z.ice(),1.5,'ice2',.24,0)];
+const cup=Z.drinkCup('achachairu');S.scene.add(cup);const sp=Z.splash('#F27A24',{r0:1.2,r1:2.1,y0:.2,y1:2.1,thick:.2});S.scene.add(sp);sp.visible=false;sp.userData.g=.03;
+/* contacts measured from the words themselves */
+let K=[],H=1,R=.1,cupY=0,land=0;const F=$('#film');function measure(){H=S.h||innerHeight;const top=F.getBoundingClientRect().top+scrollY;mob=innerWidth<=900;R=mob?H*.062:H*.1;K=[{y:-R*3,x:mob?.66:.62,s:-H*.62,el:null}];$$('.p').forEach(e=>{const t=e.style.transform;e.style.transform='none';const r=e.getBoundingClientRect(),fs=parseFloat(getComputedStyle(e).fontSize);const w=Math.min(r.width,innerWidth);const cx=e.classList.contains('r')?r.left+w*.36:r.left+w*.62;const word=e.textContent,asc=/[ltfbdhk]/.test(word.slice(Math.floor(word.length*.5)))?.76:.6;const y=r.top+scrollY-top+fs*(.8/2+.36-asc)-R*.55;K.push({y,x:cx/innerWidth,s:y-H*(mob?.5:.52),el:e,add:e.dataset.add});e.style.transform=t});
+ const en=$('#end'),et=en.getBoundingClientRect().top+scrollY-top;const ck=mob?.175:.285;cupY=et+H*(mob?.53:.68);cup.userData.k=ck;const rim=cupY-H*ck*1.02;K.push({y:rim,x:.5,s:et-H*.12,el:null,end:1});land=K.length-1;K.forEach(k=>k.on=false);K[0].s=Math.min(K[0].s,-1)}
+S.onResize=()=>{vw=vh*S.camera.aspect;measure()};document.fonts.ready.then(()=>{measure();ScrollTrigger.refresh()});
+const px=(x,y)=>[(x*2-1)*vw,(1-y/H*2)*vh];
+function at(s){let i=0;while(i<K.length-2&&s>=K[i+1].s)i++;const a=K[i],b=K[i+1],u=Math.max(0,(s-a.s)/(b.s-a.s)),h=i===0?0:.5;const e=u*u*(1+h)-h*u;return{x:mix(a.x,b.x,Math.min(1.0,u)),y:mix(a.y,b.y,Math.min(1.02,e)),u,i}}
+let s0=0,sm=0,done=false;const party={bean:0,ice:0,ice2:0};const V=new T.Vector3;
+S.onFrame=(t,dt)=>{const s=scrollY-(F.offsetTop||0);sm+=(s-sm)*Math.min(1,dt*11);const vs=(sm-s0)/Math.max(dt,.008);s0=sm;
+ K.forEach((k,i)=>{if(!k.el)return;const on=sm>=k.s;if(on!==k.on){k.on=on;const r=k.el.classList.contains('r');if(!calm)gsap.fromTo(k.el,{rotate:on?(r?-9:9):0,y:on?H*.045:0},{rotate:on?(r?-3:3):0,y:0,duration:1.3,ease:'elastic.out(1.1,.32)',overwrite:true});if(k.add){party[k.add]=on?1:0;if(k.add==='ice')party.ice2=on?1:0}}});
+ const fin=sm>=K[land].s;if(fin!==done){done=fin;gsap.killTweensOf(sp.userData);if(fin){sp.visible=true;gsap.fromTo(sp.userData,{g:.03},{g:1,duration:calm?.01:.9,ease:'power2.out'});if(!calm){gsap.fromTo('.end h2',{scale:.5,rotate:-9},{scale:1,rotate:0,duration:1.1,ease:'elastic.out(1,.4)'});cup.userData.hit=1}}else sp.visible=false}
+ A.forEach((g,i)=>{const u=g.userData;u.k+=((u.add?party[u.add]:1)-u.k)*Math.min(1,dt*6);const seg=at(sm);const ln=K[seg.i+1].s-K[seg.i].s;const p=at(Math.max(K[0].s,sm-u.lag*ln*1.1)),q=at(sm);let X=p.x+u.side*(mob?.13:.075),Y=p.y-sm;const [x,y]=px(X,Y);const near=q.i>0?Math.exp(-q.u*22):0,pre=q.u>.97&&q.i<land-1?(q.u-.97)*16:0,sq=calm?0:Math.max(near,pre)*.24;const r=R*u.s/H*vh*2*.62;let sc=r*u.k;if(fin){u.f=Math.min(1,(u.f||0)+dt*3.4)}else u.f=Math.max(0,(u.f||0)-dt*6);const f=u.f||0;
+  g.position.set(mix(x,x*.12+(i%3-1)*.25,f),y-f*vh*.3,1.6-f*1.9);g.scale.set(sc*(1+sq)*(1-f*.72),sc*(1-sq)*(1-f*.72),sc*(1+sq)*(1-f*.72));g.visible=sc>.02&&f<.98;u.ry+=dt*(.5+Math.min(9,Math.abs(vs)/H*7))*(u.side<0?-1:1);u.m.rotation.set(Math.sin(t*.7+i)*.3,t*.4+i,u.ry*.6+Math.sin(t+i)*.12)});
+ const cy=cupY-sm,k=cup.userData.k*H/H*vh*2/2*1.02;cup.userData.hit=Math.max(0,(cup.userData.hit||0)-dt*1.6);const hj=cup.userData.hit||0,ws=1-Math.sin(hj*18)*hj*.12;const [,cY]=px(.5,cy);cup.visible=cy<H*1.4;cup.position.set(0,cY,0);cup.scale.set(k/ws,k*ws,k/ws);cup.rotation.set(.16,Math.sin(t*.5)*.3,Math.sin(t*.8)*.02);if(sp.visible){sp.position.set(0,cY,0);sp.scale.setScalar(k*.86);sp.userData.update(t,sp.userData.g||.03);sp.rotation.y=t*.25}};
+S.start();window.c14={K,at};
+if(!calm){$$('.otr h2,.cm h2').forEach(h=>gsap.from(h,{y:-140,opacity:0,duration:.9,ease:'bounce.out',scrollTrigger:{trigger:h,start:'top 88%'}}));gsap.from('#sh button',{y:-420,opacity:0,rotate:()=>Math.random()*40-20,stagger:.08,duration:1,ease:'bounce.out',scrollTrigger:{trigger:'#sh',start:'top 75%'}});gsap.from('.cp',{y:-160,opacity:0,stagger:.1,duration:.9,ease:'bounce.out',scrollTrigger:{trigger:'.cps',start:'top 85%'}})}
+</script></body></html>
