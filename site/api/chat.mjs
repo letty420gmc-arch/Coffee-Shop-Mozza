@@ -1,11 +1,10 @@
 /* Mozza's receptionist. Runs on Vercel, signs in to AI Gateway with the deployment's own identity, so there is no key to store.
    Set CHAT_MODEL in the project's environment variables to turn it on. Without it the site uses its built-in answers. */
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import vm from 'node:vm';
 
 const box = { window: {}, document: { querySelectorAll: () => [] } };
-vm.runInNewContext(readFileSync(join(process.cwd(), 'js/data.js'), 'utf8'), box);
+vm.runInNewContext(readFileSync(new URL('../js/data.js', import.meta.url), 'utf8'), box);
 const M = box.window.MOZZA;
 const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 
