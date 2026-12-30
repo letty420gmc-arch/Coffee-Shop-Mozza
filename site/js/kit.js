@@ -69,11 +69,12 @@ function local(q){const t=norm(q),has=(...w)=>w.some(x=>t.includes(x));
   if(has('pedi','pedir','quiero','orden','whats'))return'¡Dale! Te abro el pedido, elegís y lo mandás por WhatsApp. [[pedido:]]';
   if(has('hola','buen','hey'))return'¡Hola! ¿Qué se te antoja hoy, algo frío o algo caliente?';
   return'Eso prefiero que te lo confirme el equipo por WhatsApp. ¿Te abro el mensaje? [[pedido:]]'}
-let useClaude=null;
+let useClaude=null,off=false;
 async function ask(hist,onText){
   const msgs=[{role:'user',content:SYS()+'\n\nRespondé al siguiente chat.'},{role:'assistant',content:'Listo.'},...hist];
   if(!framed&&window.claude?.use){useClaude??=window.claude.use('sample');const s=await Promise.race([useClaude,new Promise(r=>setTimeout(r,3500,null))]);if(s)return(await s(msgs,{onText:x=>onText(x.text),cache:false})).text}
   if(framed&&ask.bridge){const id=Math.random().toString(36).slice(2);const r=await new Promise((res)=>{const f=e=>{if(e.source!==parent||e.data?.id!==id)return;if(e.data.mz==='text')onText(e.data.text);if(e.data.mz==='done'){removeEventListener('message',f);res(e.data.text)}};addEventListener('message',f);parent.postMessage({mz:'ask',id,msgs},'*')});if(r)return r}
+  if(!off&&/^https?:$/.test(location.protocol))try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist}),signal:AbortSignal.timeout(16000)});if(r.ok){const t=(await r.json()).text;if(t)return t}else if([404,405,501,503].includes(r.status))off=true}catch(e){}
   await new Promise(r=>setTimeout(r,650));return local(hist.at(-1).content)}
 if(framed){addEventListener('message',e=>{if(e.source===parent&&e.data?.mz==='hub')ask.bridge=true});parent.postMessage({mz:'hello'},'*')}
 const fab=$(`<button class="mz-fab" type="button" aria-expanded="false"><i>${M.logoSVG()}</i>Preguntale a Mozza</button>`);
